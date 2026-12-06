@@ -75,7 +75,11 @@ test('fails closed when migration 0006 is missing', async () => {
 
 test('rejects invalid periods, current/future periods, physical values, and notes', async () => {
   const db = fresh();
-  for (const period of ['2028-13', '2026-10', '2027-01', 'nope']) await errorOf(create(db, { period, physicalCashIdr: 0, note: 'Valid note' }, `period-${period}`), 400);
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit' }).formatToParts(new Date());
+  const curY = Number(parts.find((p) => p.type === 'year').value); const curM = Number(parts.find((p) => p.type === 'month').value);
+  const current = `${curY}-${String(curM).padStart(2, '0')}`;
+  const future = curM === 12 ? `${curY + 1}-01` : `${curY}-${String(curM + 1).padStart(2, '0')}`;
+  for (const period of ['2028-13', current, future, 'nope']) await errorOf(create(db, { period, physicalCashIdr: 0, note: 'Valid note' }, `period-${period}`), 400);
   for (const physicalCashIdr of [-1, 1.5, '1.2', '9007199254740992', Number.MAX_SAFE_INTEGER + 1]) await errorOf(create(db, { physicalCashIdr, note: 'Valid note' }, `physical-${String(physicalCashIdr)}`), 400);
   for (const note of ['', 'ab', 'x'.repeat(1001)]) await errorOf(create(db, { physicalCashIdr: 0, note }, `note-${note.length}`), 400);
 });
