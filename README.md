@@ -108,3 +108,5 @@ Regresi tambahan: `bash tests/run-profile-local.sh --financial-controls` menguji
 ## Perbaikan PWA dan antarmuka 2026.10.18.5
 
 Status aktif ada di [catatan rilis](docs/release-status.md). Foto memakai input native terlihat; unduhan standalone memakai attachment same-origin sinkron. [Kontrak PWA](docs/pwa-file-regression.md) menjelaskan batas bukti pengujian Android. Dashboard kini ringkas, setiap aksi punya lokasi utama, dan Finance memakai satu daftar hasil terfilter. Pilihan jenis laporan hanya di form; rincian saldo/tren dipusatkan pada disclosure Finance. Menu password hanya di header, bukan diulang pada navigasi User. Jalankan `./tests/run-pwa-local.sh` untuk regresi standalone terisolasi; simulasi Chromium tidak boleh disebut pengujian PWA Android terpasang.
+
+<!-- uji deploy otomatis 2026-12-07: memicu pipeline deploy.yml -->
